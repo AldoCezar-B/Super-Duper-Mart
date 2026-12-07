@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema</title>
+    <link rel="icon" type="image/png" href="Dados/img/supper-dupper-ico.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/sistem.css" />
+  </head>
+  <body>
+    <nav class="atalho-produtos">
+      <a href="index.html">Menu Iniciar</a>
+      <a href="produtos.html">Cadastrar produtos</a>
+    </nav>
+    <main>
+      <div class="label">
+        <p class="padrao">Operador</p>
+        <input class="label-input padrao" type="text" placeholder="Operador" />
+      </div>
+      <div class="label">
+        <p class="padrao">Data/Hora</p>
+        <input
+          class="label-input padrao"
+          type="datetime-local"
+          id="dataHora"
+          placeholder="Data/Hora"
+        />
+      </div>
+      <div class="label">
+        <p class="padrao">Data/Hora Cupom</p>
+        <input
+          class="label-input padrao"
+          type="datetime-local"
+          id="dataHoraCupom"
+          placeholder="Data/Hora Cupom"
+        />
+      </div>
+      <div class="label">
+        <p class="padrao">PDV</p>
+        <input class="label-input padrao" type="text" placeholder="PDV" />
+      </div>
+    </main>
+
+    <div class="container">
+      <div class="box">
+        <container class="esquerda">
+          <div class="cupom">
+            <hr class="dotted" />
+            <span class="span-cupom">** CUPOM FISCAL **</span>
+            <hr class="dotted" />
+            <table class="cupon-fiscal">
+              <thead>
+                <tr>
+                  <th><p class="cent">Seq/Cód</p></th>
+                  <th class="desc"><p class="esq">Descrição</p></th>
+                  <th><p class="cent">Un</p></th>
+                  <th><p class="cent">Qtd</p></th>
+                  <th><p class="dir">Vl Unit</p></th>
+                  <th><p class="dir">Vl Total</p></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="avisos">
+            <p>AVISOS</p>
+            <span class="aviso-span">Item cadastrado com sucesso</span>
+          </div>
+        </container>
+
+        <container class="direita">
+          <div class="produto">
+            <input class="padrao prod-input" type="text" placeholder="CODIGO" />
+            <p
+              class="desc-produto"
+              data-placeholder="Descrição do Produto..."
+            ></p>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; gap: 10px">
+            <div class="quant half">
+              <p class="padrao">Quantidade</p>
+              <input
+                class="padrao qtd"
+                type="number"
+                min="0"
+                step="any"
+                placeholder="1"
+              />
+            </div>
+            <div class="val-uni half">
+              <p class="padrao">Valor Unitário</p>
+              <input
+                class="padrao din"
+                type="number"
+                placeholder="R$ 00,00"
+                readonly
+              />
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: flex-end;
+              justify-content: space-between;
+              gap: 10px;
+            "
+          >
+            <div
+              class="half"
+              style="display: flex; flex-direction: column; gap: 5px"
+            >
+              <p class="padrao">Valor Total</p>
+              <input
+                type="number"
+                placeholder="R$ 00,00"
+                class="padrao din valor-total-produto"
+                style="width: 100%"
+                readonly
+              />
+            </div>
+            <div
+              class="half"
+              style="display: flex; flex-direction: column; gap: 5px"
+            >
+              <button class="adicionar-produto" type="button" disabled>
+                Adicionar ao cupom
+              </button>
+            </div>
+          </div>
+
+          <div class="sub">
+            <div class="sub-total half">
+              <p class="padrao">Sub Total</p>
+              <input
+                type="number"
+                placeholder="R$ 00,00"
+                class="padrao din"
+                readonly
+              />
+            </div>
+            <div class="pagar half">
+              <p class="padrao">A Pagar</p>
+              <input
+                type="number"
+                placeholder="R$ 00,00"
+                class="padrao din"
+                readonly
+              />
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; gap: 10px">
+            <div class="padrao half">
+              <p class="padrao">Pagamento</p>
+              <input
+                type="number"
+                placeholder="R$ 00,00"
+                class="padrao din"
+                readonly
+              />
+            </div>
+            <div class="padrao half">
+              <p class="padrao">Troco</p>
+              <input
+                type="number"
+                placeholder="R$ 00,00"
+                class="padrao din"
+                readonly
+              />
+            </div>
+          </div>
+          <div>
+            <p class="padrao">Cliente</p>
+            <input
+              type="text"
+              style="align-items: center"
+              class="padrao full"
+              placeholder="Nome do Cliente"
+            />
+          </div>
+          <div>
+            <p class="padrao">CPF/CNPJ</p>
+            <input
+              type="number"
+              class="padrao full"
+              placeholder="000000000000"
+            />
+          </div>
+          <div class="logo int">
+            <img
+              src="Dados/img/supper-dupper-logo-cutout.png"
+              alt="logo aqui"
+              class="logo-img"
+            />
+          </div>
+        </container>
+      </div>
+    </div>
+    <script type="module" src="js/vendas.js"></script>
+    <script type="module" src="js/time.js"></script>
+  </body>
+</html>
